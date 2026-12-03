@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a17">
+  <title>Mis pasos</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #111a17;
+      color: #f5f7ef;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; background: #111a17; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #d5f982; outline-offset: 3px; }
+    .app { max-width: 480px; margin: auto; padding: 28px 22px 40px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #c9ef81; color: #17241b; }
+    .tag { color: #b7c8b7; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .intro { margin: 40px 0 22px; }
+    .eyebrow { color: #b3c5b4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
+    h1 { margin: 8px 0 7px; font-size: clamp(30px, 8vw, 40px); line-height: 1.05; letter-spacing: -.055em; }
+    .intro p { color: #9faf9f; font-size: 14px; margin: 0; }
+    .hero { position: relative; overflow: hidden; background: #c9ef81; color: #17241b; border-radius: 26px; padding: 24px; }
+    .hero::after { content: ""; position: absolute; width: 190px; height: 190px; border: 1px solid #a9d561; border-radius: 50%; right: -85px; top: -95px; box-shadow: 0 0 0 32px #c0e878, 0 0 0 33px #addb69, 0 0 0 64px #c2e97b; pointer-events: none; }
+    .hero-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero-label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .step-icon { display: grid; place-items: center; width: 39px; height: 39px; border: 1px solid #a4ca6b; border-radius: 50%; }
+    .count { margin: 16px 0 0; font-size: clamp(58px, 17vw, 78px); font-weight: 750; line-height: .95; letter-spacing: -.07em; font-variant-numeric: tabular-nums; }
+    .count-caption { margin: 8px 0 25px; color: #476432; font-size: 14px; }
+    .progress-info { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; }
+    .progress-track { height: 7px; background: #a9d266; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+    .progress-fill { width: 0; height: 100%; background: #243f2b; border-radius: inherit; transition: width .3s ease; }
+    .action { width: 100%; border: 0; border-radius: 15px; padding: 15px 18px; margin-top: 16px; background: #f4f8e9; color: #1a2a1e; font-weight: 750; }
+    .action:hover { background: white; }
+    .status { display: flex; align-items: flex-start; gap: 8px; color: #adbcad; font-size: 12px; line-height: 1.5; margin: 13px 2px 0; }
+    .dot { flex: 0 0 auto; width: 7px; height: 7px; margin-top: 5px; border-radius: 50%; background: #899a89; }
+    .status.active .dot { background: #c9ef81; box-shadow: 0 0 0 4px #c9ef811a; }
+    .status.error { color: #ffc9b7; }
+    .status.error .dot { background: #ffaf92; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 38px 0 16px; }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -.04em; }
+    .section-heading p { margin: 5px 0 0; color: #91a393; font-size: 13px; }
+    .section-number { color: #7d917f; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: #1c2a22; }
+    .tab { color: #9eaf9f; background: transparent; border: 0; border-radius: 10px; padding: 10px 4px; font-size: 12px; font-weight: 700; }
+    .tab[aria-selected="true"] { color: #1d2c20; background: #c9ef81; }
+    .history { margin-top: 14px; padding: 20px; border: 1px solid #2e4033; border-radius: 22px; background: #1a2820; }
+    .history-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .history-label { color: #9bac9c; font-size: 12px; }
+    .history-total { margin-top: 4px; font-size: 32px; font-weight: 750; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+    .history-total small { color: #9bac9c; font-size: 12px; font-weight: 500; letter-spacing: 0; }
+    .history-badge { border: 1px solid #405543; border-radius: 20px; padding: 6px 9px; color: #b8cdb5; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .chart { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; align-items: end; height: 126px; margin-top: 24px; }
+    .bar-column { min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px; }
+    .bar-area { display: flex; align-items: end; justify-content: center; width: 100%; height: 100px; }
+    .bar { width: min(100%, 28px); min-height: 3px; background: #48634b; border-radius: 7px 7px 3px 3px; }
+    .bar.current { background: #c9ef81; }
+    .bar-label { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; color: #a5b6a5; font-size: 10px; }
+    .chart-note { margin: 17px 0 0; color: #8fa28f; font-size: 11px; line-height: 1.5; }
+    .settings { margin-top: 25px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .settings strong { display: block; font-size: 14px; }
+    .settings span { display: block; margin-top: 4px; color: #91a393; font-size: 12px; }
+    .goal-form { display: flex; align-items: center; gap: 7px; }
+    .goal-form input { width: 75px; padding: 9px 5px; color: #edf5e6; text-align: center; background: #1c2a22; border: 1px solid #3a4e3d; border-radius: 10px; }
+    .goal-form button { border: 1px solid #3a4e3d; border-radius: 10px; padding: 9px 10px; background: transparent; color: #c9ef81; font-weight: 700; }
+    .footnote { border-top: 1px solid #2a3a2f; margin-top: 30px; padding-top: 17px; color: #8fa18f; font-size: 12px; line-height: 1.6; }
+    .footnote strong { color: #c5d3c3; }
+    @media (max-width: 340px) { .app { padding-inline: 16px; } .settings { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13.5c-1.6-.5-2.1-2.4-1.4-4.8.7-2.5 2-4.1 3.6-3.6 1.5.4 1.8 2.4 1.1 4.8-.7 2.5-1.8 4.1-3.3 3.6Z"/><path d="M16.5 18.9c-1.5.4-2.6-1.2-3.3-3.6-.7-2.4-.4-4.4 1.1-4.8 1.6-.5 2.9 1.1 3.6 3.6.7 2.4.2 4.3-1.4 4.8Z"/><path d="m5 5 .3-.5M8 3.5l.2-.5M18.5 9l.3-.5M16 7.5l.2-.5"/></svg>
+        </span>
+        mis pasos
+      </div>
+      <span class="tag">Un paso a la vez</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow" id="today-date"></div>
+      <h1>Tu camino cuenta.</h1>
+      <p>Pequeños pasos, grandes logros.</p>
+    </section>
+
+    <section class="hero" aria-label="Pasos de hoy">
+      <div class="hero-top">
+        <span class="hero-label">Tu actividad de hoy</span>
+        <span class="step-icon" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13.5c-1.6-.5-2.1-2.4-1.4-4.8.7-2.5 2-4.1 3.6-3.6 1.5.4 1.8 2.4 1.1 4.8-.7 2.5-1.8 4.1-3.3 3.6Z"/><path d="M16.5 18.9c-1.5.4-2.6-1.2-3.3-3.6-.7-2.4-.4-4.4 1.1-4.8 1.6-.5 2.9 1.1 3.6 3.6.7 2.4.2 4.3-1.4 4.8Z"/></svg>
+        </span>
+      </div>
+      <div class="count" id="today-count">0</div>
+      <p class="count-caption">pasos dados hoy</p>
+      <div class="progress-info"><span id="goal-label">Meta: 6.000 pasos</span><span id="goal-percent">0%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Progreso de la meta diaria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+    <button class="action" id="tracking-button" type="button">Comenzar a contar</button>
+    <div class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Activa el contador y lleva el teléfono contigo.</span></div>
+
+    <section aria-labelledby="history-heading">
+      <div class="section-heading">
+        <div><h2 id="history-heading">Tu recorrido</h2><p>Cada paso suma. Mira tu progreso.</p></div>
+        <span class="section-number">01 / HISTORIAL</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Período del historial">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-period="day">Día</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-period="week">Semana</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-period="month">Mes</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-period="year">Año</button>
+      </div>
+      <div class="history" role="tabpanel" aria-live="polite">
+        <div class="history-head">
+          <div><div class="history-label" id="history-label">Pasos de hoy</div><div class="history-total"><span id="history-total">0</span> <small>pasos</small></div></div>
+          <span class="history-badge" id="history-badge">ÚLTIMOS 7 DÍAS</span>
+        </div>
+        <div class="chart" id="chart" aria-label="Historial de pasos"></div>
+        <p class="chart-note" id="chart-note">Los últimos 7 días, incluido hoy.</p>
+      </div>
+    </section>
+
+    <section class="settings" aria-label="Meta diaria">
+      <div><strong>Tu meta diaria</strong><span>Elige un objetivo para ti.</span></div>
+      <form class="goal-form" id="goal-form">
+        <input id="goal-input" type="number" min="1" max="1000000" step="1" value="6000" aria-label="Meta diaria en pasos" required>
+        <button type="submit">Guardar</button>
+      </form>
+    </section>
+    <p class="footnote"><strong>Antes de empezar.</strong> Publica esta página en un sitio HTTPS y ábrela desde su dirección en Chrome. Si la abres directamente desde Archivos (content://), el navegador puede bloquear el sensor. Permite el acceso al movimiento si se solicita. Mantén la página abierta y la pantalla encendida: el navegador puede dejar de contar al bloquear el teléfono o cambiar de aplicación. El conteo es una estimación, no se sincroniza con Samsung Health. Los datos se guardan en este navegador; si borras sus datos, perderás el historial.</p>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "mis-pasos-v1";
+      const number = new Intl.NumberFormat("es-ES");
+      const dateFormatter = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" });
+      const $ = (id) => document.getElementById(id);
+      let data = { goal: 6000, days: {} };
+      let storageAvailable = true;
+      let period = "day";
+      let tracking = false;
+      let waitingForSensor = false;
+      let sensorTimer;
+      let gravity = null;
+      let armed = true;
+      let lastStep = 0;
+      let lastRenderedDay = "";
+
+      function dayKey(date) {
+        return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      }
+
+      function setStatus(message, kind = "") {
+        $("status").className = "status" + (kind ? " " + kind : "");
+        $("status-text").textContent = message;
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          storageAvailable = true;
+          return true;
+        } catch (error) {
+          storageAvailable = false;
+          setStatus("No se pudo guardar el historial. Revisa el almacenamiento del navegador.", "error");
+          return false;
+        }
+      }
+
+      function load() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (!stored) return;
+          const parsed = JSON.parse(stored);
+          if (!parsed || !Number.isInteger(parsed.goal) || parsed.goal < 1 || parsed.goal > 1000000 ||
+              !parsed.days || typeof parsed.days !== "object" || Array.isArray(parsed.days) ||
+              Object.entries(parsed.days).some(([key, value]) => !/^\d{4}-\d{2}-\d{2}$/.test(key) || !Number.isSafeInteger(value) || value < 0)) {
+            throw new Error("Historial inválido");
+          }
+          data = { goal: parsed.goal, days: parsed.days };
+        } catch (error) {
+          storageAvailable = false;
+          setStatus("No se pudo leer el historial guardado. No se sobrescribirá; revisa los datos del navegador.", "error");
+        }
+      }
+
+      function startOf(date, unit) {
+        const result = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        if (unit === "week") result.setDate(result.getDate() - (result.getDay() + 6) % 7);
+        if (unit === "month") result.setDate(1);
+        if (unit === "year") result.setMonth(0, 1);
+        return result;
+      }
+
+      function shift(date, unit, amount) {
+        const result = new Date(date);
+        if (unit === "day") result.setDate(result.getDate() + amount);
+        if (unit === "week") result.setDate(result.getDate() + amount * 7);
+        if (unit === "month") result.setMonth(result.getMonth() + amount);
+        if (unit === "year") result.setFullYear(result.getFullYear() + amount);
+        return result;
+      }
+
+      function totalBetween(start, end) {
+        const from = dayKey(start);
+        const until = dayKey(end);
+        return Object.entries(data.days).reduce((sum, [key, count]) => sum + (key >= from && key < until ? count : 0), 0);
+      }
+
+      function labelFor(date, unit) {
+        if (unit === "day") return new Intl.DateTimeFormat("es-ES", { weekday: "short" }).format(date).replace(".", "");
+        if (unit === "week") return date.getDate() + "/" + (date.getMonth() + 1);
+        if (unit === "month") return new Intl.DateTimeFormat("es-ES", { month: "short" }).format(date).replace(".", "");
+        return String(date.getFullYear());
+      }
+
+      function render() {
+        const now = new Date();
+        const today = dayKey(now);
+        lastRenderedDay = today;
+        const steps = data.days[today] || 0;
+        $("today-date").textContent = dateFormatter.format(now);
+        $("today-count").textContent = number.format(steps);
+        $("goal-label").textContent = "Meta: " + number.format(data.goal) + " pasos";
+        const percentage = Math.min(100, Math.floor(steps / data.goal * 100));
+        $("goal-percent").textContent = percentage + "%";
+        $("progress-fill").style.width = percentage + "%";
+        $("progress").setAttribute("aria-valuenow", String(percentage));
+
+        const config = {
+          day: ["Pasos de hoy", "ÚLTIMOS 7 DÍAS", "Los últimos 7 días, incluido hoy."],
+          week: ["Pasos de esta semana", "ÚLTIMAS 7 SEMANAS", "Cada barra representa una semana, de lunes a domingo."],
+          month: ["Pasos de este mes", "ÚLTIMOS 7 MESES", "Cada barra representa un mes."],
+          year: ["Pasos de este año", "ÚLTIMOS 7 AÑOS", "Cada barra representa un año."]
+        }[period];
+        const start = startOf(now, period);
+        const buckets = Array.from({ length: 7 }, (_, index) => {
+          const bucketStart = shift(start, period, index - 6);
+          return { label: labelFor(bucketStart, period), total: totalBetween(bucketStart, shift(bucketStart, period, 1)), start: bucketStart };
+        });
+        const max = Math.max(1, ...buckets.map((bucket) => bucket.total));
+        $("history-label").textContent = config[0];
+        $("history-total").textContent = number.format(buckets[6].total);
+        $("history-badge").textContent = config[1];
+        $("chart-note").textContent = config[2];
+        const chart = $("chart");
+        chart.replaceChildren();
+        buckets.forEach((bucket, index) => {
+          const column = document.createElement("div");
+          column.className = "bar-column";
+          column.setAttribute("aria-label", dayKey(bucket.start) + ": " + number.format(bucket.total) + " pasos");
+          const area = document.createElement("div");
+          area.className = "bar-area";
+          const bar = document.createElement("div");
+          bar.className = "bar" + (index === 6 ? " current" : "");
+          bar.style.height = Math.max(3, bucket.total / max * 100) + "%";
+          const label = document.createElement("span");
+          label.className = "bar-label";
+          label.textContent = bucket.label;
+          area.append(bar);
+          column.append(area, label);
+          chart.append(column);
+        });
+      }
+
+      function stopTracking(message, kind = "") {
+        window.removeEventListener("devicemotion", onMotion);
+        clearTimeout(sensorTimer);
+        tracking = false;
+        waitingForSensor = false;
+        gravity = null;
+        armed = true;
+        lastStep = 0;
+        $("tracking-button").textContent = "Comenzar a contar";
+        setStatus(message, kind);
+      }
+
+      function onMotion(event) {
+        const acceleration = event.accelerationIncludingGravity;
+        if (!acceleration || !Number.isFinite(acceleration.x) || !Number.isFinite(acceleration.y) || !Number.isFinite(acceleration.z)) return;
+        if (waitingForSensor) {
+          waitingForSensor = false;
+          clearTimeout(sensorTimer);
+          if (storageAvailable) setStatus("Contando pasos. Mantén esta página abierta y la pantalla encendida.", "active");
+        }
+        const magnitude = Math.hypot(acceleration.x, acceleration.y, acceleration.z);
+        if (gravity === null) {
+          gravity = magnitude;
+          return;
+        }
+        gravity = gravity * 0.9 + magnitude * 0.1;
+        const movement = magnitude - gravity;
+        if (movement < 0.35) armed = true;
+        const now = Date.now();
+        if (armed && movement > 1.2 && now - lastStep >= 300) {
+          armed = false;
+          lastStep = now;
+          const key = dayKey(new Date());
+          data.days[key] = (data.days[key] || 0) + 1;
+          if (storageAvailable) save();
+          render();
+        }
+      }
+
+      $("tracking-button").addEventListener("click", async () => {
+        if (tracking) {
+          stopTracking(storageAvailable ? "Contador pausado. Vuelve a activarlo cuando quieras." : "Contador pausado. No se pudo guardar el historial.", storageAvailable ? "" : "error");
+          return;
+        }
+        if (!storageAvailable) {
+          setStatus("No se puede iniciar sin acceso al historial guardado. Revisa el almacenamiento del navegador.", "error");
+          return;
+        }
+        if (!window.isSecureContext || typeof DeviceMotionEvent === "undefined") {
+          setStatus("El sensor de movimiento no está disponible. Abre la página en Chrome mediante HTTPS.", "error");
+          return;
+        }
+        try {
+          if (typeof DeviceMotionEvent.requestPermission === "function" && await DeviceMotionEvent.requestPermission() !== "granted") {
+            setStatus(location.protocol === "content:"
+              ? "El navegador rechazó el sensor al abrir el archivo local. Abre la página desde una dirección HTTPS y permite el acceso al movimiento."
+              : "Permiso de movimiento denegado. Permítelo en la configuración del navegador.", "error");
+            return;
+          }
+          tracking = true;
+          waitingForSensor = true;
+          $("tracking-button").textContent = "Pausar contador";
+          setStatus("Esperando el sensor de movimiento...");
+          window.addEventListener("devicemotion", onMotion);
+          sensorTimer = setTimeout(() => {
+            if (waitingForSensor) stopTracking("No se recibieron datos del sensor. Comprueba los permisos y abre la página mediante HTTPS.", "error");
+          }, 8000);
+        } catch (error) {
+          stopTracking("No se pudo activar el sensor de movimiento. Comprueba los permisos del navegador.", "error");
+        }
+      });
+
+      document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
+        period = tab.dataset.period;
+        document.querySelectorAll(".tab").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+        render();
+      }));
+
+      $("goal-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!storageAvailable) {
+          setStatus("No se puede guardar la meta sin acceso al almacenamiento.", "error");
+          return;
+        }
+        const goal = Number($("goal-input").value);
+        if (!Number.isInteger(goal) || goal < 1 || goal > 1000000) {
+          setStatus("Introduce una meta entre 1 y 1.000.000 de pasos.", "error");
+          return;
+        }
+        data.goal = goal;
+        if (save()) setStatus(tracking ? "Meta guardada. El contador sigue activo." : "Meta guardada. Activa el contador para registrar tus pasos.", tracking ? "active" : "");
+        render();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          render();
+          if (tracking && storageAvailable) setStatus("Página activa. Es posible que no se hayan contado pasos mientras estaba en segundo plano.", "active");
+        }
+      });
+      setInterval(() => { if (dayKey(new Date()) !== lastRenderedDay) render(); }, 60000);
+      load();
+      $("goal-input").value = data.goal;
+      render();
+    })();
+  </script>
+</body>
+</html>
